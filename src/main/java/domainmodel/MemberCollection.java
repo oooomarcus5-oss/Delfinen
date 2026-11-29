@@ -14,6 +14,10 @@ public class MemberCollection {
         Member member = new Member(firstName, lastName, birthday, membershipType, activityForm);
         members.add(member);
     }
+    public void addMember(Member member){
+        members.add(member);
+
+    }
     public ArrayList<Member> getMembers(){
         return members;
     }
