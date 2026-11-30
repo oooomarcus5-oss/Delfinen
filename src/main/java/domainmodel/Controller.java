@@ -20,14 +20,21 @@ public class Controller {
     public ArrayList<Member> getMembers() {
         return collection.getMembers();
     }
-
+    public ArrayList<Member> getUnpaidMembers() {
+        return collection.getUnpaidMembers();
+    }
     public double calculateExpectedIncome() {
         return collection.calculateExpectedIncome();
     }
 
     public boolean registerPayment(int memberId) {
-        return collection.registerPayment(memberId);
+        boolean found = collection.registerPayment(memberId);
+        if (found){
+            changed = true;
+        }
+        return found;
     }
+
     public boolean saveMembersIfChanged() throws FileNotFoundException {
         if(!changed){
             return false;
