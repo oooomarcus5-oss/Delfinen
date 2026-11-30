@@ -26,6 +26,13 @@ public class Member {
         return firstName + " " + lastName;
     }
 
+    public String getFirstName(){
+        return firstName;
+    }
+    public String getLastName(){
+        return lastName;
+    }
+
     public void setFirstName(String firstName) {
         this.firstName = firstName;
     }
@@ -112,7 +119,6 @@ public class Member {
     public void setPaid(boolean paid) {
         this.paid = paid;
     }
-
 
     public double getAnnualFee() {
         if (!isActive()) return 500;
