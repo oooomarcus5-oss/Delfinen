@@ -12,7 +12,7 @@ import java.util.ArrayList;
 import java.util.Scanner;
 
 public class FileHandler {
-    private static final String HEADER = "firstName;lastName;birhtday;membershipType;activityForm";
+    private static final String HEADER = "firstName;lastName;birhtday;membershipType;activityForm;paid";
     private String fileName;
     private int skippedLineCount = 0;
 
@@ -30,7 +30,7 @@ public class FileHandler {
     }
 
     private String toCsvLine(Member member){
-        return member.getFirstName() + ";" + member.getLastName() + ";" + member.getBirthday() + ";" + member.getMembershipType() + ";" + member.getActivityForm();
+        return member.getFirstName() + ";" + member.getLastName() + ";" + member.getBirthday() + ";" + member.getMembershipType() + ";" + member.getActivityForm() + ";" + member.isPaid();
     }
 
     private Member parseMember(String line){

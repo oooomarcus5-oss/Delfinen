@@ -18,6 +18,15 @@ public class MemberCollection {
         members.add(member);
 
     }
+    public ArrayList<Member> getUnpaidMembers(){
+        ArrayList<Member> unpaidMembers = new ArrayList<>();
+        for (Member m : members ) {
+            if (!m.isPaid()) {
+                unpaidMembers.add(m);
+            }
+        }
+        return unpaidMembers;
+    }
     public ArrayList<Member> getMembers(){
         return members;
     }
