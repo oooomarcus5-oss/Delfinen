@@ -35,6 +35,7 @@ public class Userinterface {
                 default -> System.out.println("Ukendt valg, vælg igen.");
             }
         }
+        saveMembers();
     }
 
     private void showExpectedIncome() {
@@ -54,7 +55,7 @@ public class Userinterface {
         }
     }
     private void showUnpaidMembers(){
-        ArrayList<Member> unpaidMembers = memberCollection.getUnpaidMembers();
+        ArrayList<Member> unpaidMembers = controller.getUnpaidMembers();
         if (unpaidMembers.isEmpty()){
             System.out.println("Der er ingen medlemmer der mangler at betale kontingent");
             return;
@@ -143,6 +144,17 @@ public class Userinterface {
             }
         } catch(FileNotFoundException e){
             System.out.println("Der er ingen gemt medlemmer endnu - du starter med en tom samling");
+        }
+    }
+    private void saveMembers() {
+        try {
+            if (controller.saveMembersIfChanged()) {
+                System.out.println("Medlemmer er gemt.");
+            } else {
+                System.out.println("Ingen ændringer at gemme.");
+            }
+        } catch (FileNotFoundException e) {
+            System.out.println("Fejl: filen kunne ikke gemmes.");
         }
     }
 }
