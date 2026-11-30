@@ -1,11 +1,8 @@
 package domainmodel;
 
-import java.io.File;
-import java.io.FileNotFoundException;
 import java.time.LocalDate;
 import java.util.ArrayList;
 import java.util.List;
-import java.util.Scanner;
 
 public class MemberCollection {
     private ArrayList<Member> members;
@@ -60,33 +57,5 @@ public class MemberCollection {
             }
         }
         return false;
-    }
-    public boolean loadPaymentStatus(String fileName) {
-        try {
-            Scanner fileScanner = new Scanner(new File(fileName));
-
-            while (fileScanner.hasNextLine()) {
-                String line = fileScanner.nextLine();
-                String[] parts = line.split(";");
-
-                try {
-                    int memberId = Integer.parseInt(parts[0].trim());
-                    boolean paid = Boolean.parseBoolean(parts[1].trim());
-
-                    for (Member m : members) {
-                        if (m.getMemberId() == memberId) {
-                            m.setPaid(paid);
-                        }
-                    }
-                } catch (NumberFormatException | ArrayIndexOutOfBoundsException e) {
-                }
-            }
-
-            fileScanner.close();
-            return true;
-
-        } catch (FileNotFoundException e) {
-            return false;
-        }
     }
 }
