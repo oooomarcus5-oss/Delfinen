@@ -21,6 +21,10 @@ public class Controller {
         return collection.getMembers();
     }
 
+    public ArrayList<Member> getUnpaidMembers(){
+        return collection.getUnpaidMembers();
+    }
+
     public double calculateExpectedIncome() {
         return collection.calculateExpectedIncome();
     }

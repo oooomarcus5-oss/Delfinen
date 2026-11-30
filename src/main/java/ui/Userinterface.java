@@ -54,7 +54,7 @@ public class Userinterface {
         }
     }
     private void showUnpaidMembers(){
-        ArrayList<Member> unpaidMembers = memberCollection.getUnpaidMembers();
+        ArrayList<Member> unpaidMembers = controller.getUnpaidMembers();
         if (unpaidMembers.isEmpty()){
             System.out.println("Der er ingen medlemmer der mangler at betale kontingent");
             return;

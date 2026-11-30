@@ -21,8 +21,15 @@ public class MemberCollection {
     public ArrayList<Member> getMembers(){
         return members;
     }
-
-
+    public ArrayList<Member> getUnpaidMembers() {
+        ArrayList<Member> unpaidMembers = new ArrayList<>();
+        for (Member m : members) {
+            if (!m.isPaid()) {
+                unpaidMembers.add(m);
+            }
+        }
+        return unpaidMembers;
+    }
     public double calculateExpectedIncome() {
         double sum = 0;
         for (Member m : members) {
