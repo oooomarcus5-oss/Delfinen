@@ -105,6 +105,7 @@ public class Member {
             type = "Konkurrencesvømmer";
         }
         result += "\nMedlemstype: " + type;
+        result += "\nKontingent: " + getAnnualFee() + " kr.";
         return result;
     }
 
