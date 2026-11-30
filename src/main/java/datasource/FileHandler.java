@@ -8,6 +8,7 @@ import java.io.File;
 import java.io.FileNotFoundException;
 import java.io.PrintStream;
 import java.time.LocalDate;
+import java.time.format.DateTimeParseException;
 import java.util.ArrayList;
 import java.util.Scanner;
 
@@ -35,7 +36,8 @@ public class FileHandler {
 
     private Member parseMember(String line){
         String[] fields = line.split(";", -1);
-        if(fields.length != 5){
+        // 5 felter = gammelt format uden betalingsstatus, 6 felter = med betalingsstatus
+        if(fields.length != 5 && fields.length != 6){
             return null;
         }
         try{
@@ -44,10 +46,18 @@ public class FileHandler {
             LocalDate birthday = LocalDate.parse(fields[2]);
             MembershipType membershipType = MembershipType.valueOf(fields[3]);
             ActivityForm activityForm = ActivityForm.valueOf(fields[4]);
-            return new Member(firstName, lastName, birthday, membershipType, activityForm);
+            Member member = new Member(firstName, lastName, birthday, membershipType, activityForm);
 
+            if(fields.length == 6){
+                String paid = fields[5].trim();
+                if(!paid.equals("true") && !paid.equals("false")){
+                    return null;
+                }
+                member.setPaid(Boolean.parseBoolean(paid));
+            }
+            return member;
         }
-        catch(IllegalArgumentException e){
+        catch(IllegalArgumentException | DateTimeParseException e){
             return null;
         }
     }
