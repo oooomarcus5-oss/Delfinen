@@ -9,7 +9,7 @@ public class CompetitiveMember extends Member {
 
     public CompetitiveMember(String firstName, String lastName, LocalDate birthday,
                              List<Svømmedisciplin> disciplines) {
-        super(firstName, lastName, birthday);
+        super(firstName, lastName, birthday, MembershipType.ACTIVE, ActivityForm.COMPETITIVE);
         setDisciplines(disciplines);
     }
 

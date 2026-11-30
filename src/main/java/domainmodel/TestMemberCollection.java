@@ -5,10 +5,10 @@ import java.time.LocalDate;
 public class TestMemberCollection {
     public static void main(String[] args) {
         MemberCollection mc = new MemberCollection();
-        mc.addMember("A", "Test", LocalDate.now().minusYears(17));
-        mc.addMember("B", "Test", LocalDate.now().minusYears(18));
-        mc.addMember("C", "Test", LocalDate.now().minusYears(59));
-        mc.addMember("D", "Test", LocalDate.now().minusYears(60));
+        mc.addMember("A", "Test", LocalDate.now().minusYears(17), MembershipType.ACTIVE, ActivityForm.EXERCISER);
+        mc.addMember("B", "Test", LocalDate.now().minusYears(18), MembershipType.ACTIVE, ActivityForm.EXERCISER);
+        mc.addMember("C", "Test", LocalDate.now().minusYears(59), MembershipType.ACTIVE, ActivityForm.EXERCISER);
+        mc.addMember("D", "Test", LocalDate.now().minusYears(60), MembershipType.ACTIVE, ActivityForm.EXERCISER);
 
         // Antal medlemmer
         check("Antal medlemmer", 4, mc.getMembers().size());
@@ -31,7 +31,7 @@ public class TestMemberCollection {
         // Fødselsdato i fremtiden skal give fejl
         boolean fejlKastet = false;
         try {
-            mc.addMember("E", "Test", LocalDate.now().plusDays(1));
+            mc.addMember("E", "Test", LocalDate.now().plusDays(1), MembershipType.ACTIVE, ActivityForm.EXERCISER);
         } catch (IllegalArgumentException e) {
             fejlKastet = true;
         }
