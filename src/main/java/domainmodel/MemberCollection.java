@@ -13,6 +13,9 @@ public class MemberCollection {
 
     public void addMember(String firstName, String lastName, LocalDate birthday,
                           MembershipType membershipType, ActivityForm activityForm) {
+        if (activityForm == ActivityForm.COMPETITIVE) {
+            throw new IllegalArgumentException("En konkurrencesvømmer skal oprettes med mindst én disciplin.");
+        }
         Member member = new Member(firstName, lastName, birthday, membershipType, activityForm);
         members.add(member);
     }
