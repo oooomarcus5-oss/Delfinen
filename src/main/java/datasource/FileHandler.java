@@ -1,8 +1,10 @@
 package datasource;
 
 import domainmodel.ActivityForm;
+import domainmodel.CompetitiveMember;
 import domainmodel.Member;
 import domainmodel.MembershipType;
+import domainmodel.Svømmedisciplin;
 
 import java.io.File;
 import java.io.FileNotFoundException;
@@ -10,10 +12,11 @@ import java.io.PrintStream;
 import java.time.LocalDate;
 import java.time.format.DateTimeParseException;
 import java.util.ArrayList;
+import java.util.List;
 import java.util.Scanner;
 
 public class FileHandler {
-    private static final String HEADER = "firstName;lastName;birhtday;membershipType;activityForm;paid";
+    private static final String HEADER = "firstName;lastName;birhtday;membershipType;activityForm;paid;disciplines";
     private String fileName;
     private int skippedLineCount = 0;
 
@@ -31,13 +34,22 @@ public class FileHandler {
     }
 
     private String toCsvLine(Member member){
-        return member.getFirstName() + ";" + member.getLastName() + ";" + member.getBirthday() + ";" + member.getMembershipType() + ";" + member.getActivityForm() + ";" + member.isPaid();
+        String disciplines = "";
+        if(member instanceof CompetitiveMember competitive){
+            ArrayList<String> names = new ArrayList<>();
+            for(Svømmedisciplin d : competitive.getDisciplines()){
+                names.add(d.name());
+            }
+            disciplines = String.join(",", names);
+        }
+        return member.getFirstName() + ";" + member.getLastName() + ";" + member.getBirthday() + ";" + member.getMembershipType() + ";" + member.getActivityForm() + ";" + member.isPaid() + ";" + disciplines;
     }
 
     private Member parseMember(String line){
         String[] fields = line.split(";", -1);
-        // 5 felter = gammelt format uden betalingsstatus, 6 felter = med betalingsstatus
-        if(fields.length != 5 && fields.length != 6){
+        // 5 felter = gammelt format uden betalingsstatus, 6 felter = med betalingsstatus,
+        // 7 felter = med betalingsstatus og discipliner
+        if(fields.length < 5 || fields.length > 7){
             return null;
         }
         try{
@@ -46,9 +58,23 @@ public class FileHandler {
             LocalDate birthday = LocalDate.parse(fields[2]);
             MembershipType membershipType = MembershipType.valueOf(fields[3]);
             ActivityForm activityForm = ActivityForm.valueOf(fields[4]);
-            Member member = new Member(firstName, lastName, birthday, membershipType, activityForm);
 
-            if(fields.length == 6){
+            List<Svømmedisciplin> disciplines = new ArrayList<>();
+            if(fields.length == 7 && !fields[6].isBlank()){
+                for(String name : fields[6].split(",")){
+                    disciplines.add(Svømmedisciplin.valueOf(name.trim()));
+                }
+            }
+
+            Member member;
+            if(activityForm == ActivityForm.COMPETITIVE && !disciplines.isEmpty()){
+                member = new CompetitiveMember(firstName, lastName, birthday, disciplines);
+            } else {
+                // Ældre filer kan have konkurrencesvømmere uden discipliner - de indlæses som almindelige medlemmer
+                member = new Member(firstName, lastName, birthday, membershipType, activityForm);
+            }
+
+            if(fields.length >= 6){
                 String paid = fields[5].trim();
                 if(!paid.equals("true") && !paid.equals("false")){
                     return null;

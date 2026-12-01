@@ -5,6 +5,7 @@ import datasource.FileHandler;
 import java.io.FileNotFoundException;
 import java.time.LocalDate;
 import java.util.ArrayList;
+import java.util.List;
 
 public class Controller {
     MemberCollection collection = new MemberCollection();
@@ -14,6 +15,11 @@ public class Controller {
 
     public void addMember(String firstName, String lastName, LocalDate birthday, MembershipType membershipType, ActivityForm activityForm) {
         collection.addMember(firstName, lastName, birthday, membershipType, activityForm);
+        changed = true;
+    }
+
+    public void addCompetitiveMember(String firstName, String lastName, LocalDate birthday, List<Svømmedisciplin> disciplines) {
+        collection.addCompetitiveMember(firstName, lastName, birthday, disciplines);
         changed = true;
     }
 

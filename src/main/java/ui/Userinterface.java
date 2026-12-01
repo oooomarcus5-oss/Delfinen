@@ -6,6 +6,7 @@ import java.io.FileNotFoundException;
 import java.time.LocalDate;
 import java.time.format.DateTimeParseException;
 import java.util.ArrayList;
+import java.util.List;
 import java.util.Scanner;
 
 public class Userinterface {
@@ -99,7 +100,12 @@ public class Userinterface {
             MembershipType membershipType = readMembershipType();
             ActivityForm activityForm = readActivityForm(membershipType);
 
-            controller.addMember(firstName, lastName, birthday, membershipType, activityForm);
+            if (activityForm == ActivityForm.COMPETITIVE) {
+                List<Svømmedisciplin> disciplines = readDisciplines();
+                controller.addCompetitiveMember(firstName, lastName, birthday, disciplines);
+            } else {
+                controller.addMember(firstName, lastName, birthday, membershipType, activityForm);
+            }
             System.out.println("Medlem oprettet.");
         } catch (DateTimeParseException e) {
             System.out.println("Fejl: Fødselsdatoen har et ugyldigt format.");
@@ -134,6 +140,41 @@ public class Userinterface {
             System.out.println("Ugyldigt valg. Prøv igen.");
         }
     }
+    private List<Svømmedisciplin> readDisciplines() {
+        Svømmedisciplin[] all = Svømmedisciplin.values();
+        while (true) {
+            System.out.println("Vælg discipliner (mindst én):");
+            for (int i = 0; i < all.length; i++) {
+                System.out.println((i + 1) + ". " + all[i]);
+            }
+            System.out.print("Indtast numre adskilt af komma (fx 1,3): ");
+            String input = scanner.nextLine().trim();
+
+            List<Svømmedisciplin> chosen = new ArrayList<>();
+            boolean valid = !input.isEmpty();
+            for (String part : input.split(",")) {
+                if (!valid) {
+                    break;
+                }
+                try {
+                    int number = Integer.parseInt(part.trim());
+                    if (number < 1 || number > all.length) {
+                        valid = false;
+                    } else if (!chosen.contains(all[number - 1])) {
+                        chosen.add(all[number - 1]);
+                    }
+                } catch (NumberFormatException e) {
+                    valid = false;
+                }
+            }
+
+            if (valid && !chosen.isEmpty()) {
+                return chosen;
+            }
+            System.out.println("Ugyldigt valg. Der skal vælges mindst én disciplin mellem 1 og " + all.length + ".");
+        }
+    }
+
     private void loadMembers(){
         try{
             int count = controller.loadMembers();
