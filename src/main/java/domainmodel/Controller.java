@@ -32,6 +32,12 @@ public class Controller {
     public double calculateExpectedIncome() {
         return collection.calculateExpectedIncome();
     }
+    public ArrayList<CompetitiveMember> getJuniorMembers(){
+        return collection.getJuniorMembers();
+    }
+    public ArrayList<CompetitiveMember> getSeniorMembers(){
+        return collection.getSeniorMembers();
+    }
 
     public boolean registerPayment(int memberId) {
         boolean found = collection.registerPayment(memberId);
