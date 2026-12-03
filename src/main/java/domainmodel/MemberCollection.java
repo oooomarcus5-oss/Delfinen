@@ -33,6 +33,25 @@ public class MemberCollection {
         }
         return unpaid;
     }
+    public ArrayList<CompetitiveMember> getJuniorMembers(){
+        ArrayList<CompetitiveMember> juniorMembers = new ArrayList<>();
+        for (Member m : members){
+            if (m instanceof CompetitiveMember competitiveMember && competitiveMember.isJunior(LocalDate.now())){
+                juniorMembers.add(competitiveMember);
+            }
+        }
+        return juniorMembers;
+    }
+
+    public ArrayList<CompetitiveMember> getSeniorMembers(){
+        ArrayList<CompetitiveMember> seniorMembers = new ArrayList<>();
+        for (Member m : members){
+            if (m instanceof CompetitiveMember competitiveMember && !competitiveMember.isJunior(LocalDate.now())){
+                seniorMembers.add(competitiveMember);
+            }
+        }
+        return seniorMembers;
+    }
 
     public void addCompetitiveMember(String firstName, String lastName, LocalDate birthday,
                                      List<Svømmedisciplin> disciplines) {
