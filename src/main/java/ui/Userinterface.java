@@ -20,6 +20,7 @@ public class Userinterface {
         while (running) {
             System.out.println("\n1. Opret nyt medlem");
             System.out.println("5. Se medlemsoversigt");
+            System.out.println("6. Se junior- eller seniorholdet");
             System.out.println("7. Se forventet kontingentindtægt");
             System.out.println("8. Registrer kontingentbetaling");
             System.out.println("9. Se medlemmer i restance");
@@ -29,6 +30,7 @@ public class Userinterface {
             switch (choice) {
                 case 1 -> addMember();
                 case 5 -> showMember();
+                case 6 -> showTeams();
                 case 7 -> showExpectedIncome();
                 case 8 -> registerPayment();
                 case 9 -> showUnpaidMembers();
@@ -43,6 +45,7 @@ public class Userinterface {
         double total = controller.calculateExpectedIncome();
         System.out.println("Forventet kontingentindtægt: " + total + " kr.");
     }
+
     private void showMember() {
         ArrayList<Member> members = controller.getMembers();
 
@@ -55,16 +58,18 @@ public class Userinterface {
             System.out.println(member.getInfo());
         }
     }
-    private void showUnpaidMembers(){
+
+    private void showUnpaidMembers() {
         ArrayList<Member> unpaidMembers = controller.getUnpaidMembers();
-        if (unpaidMembers.isEmpty()){
+        if (unpaidMembers.isEmpty()) {
             System.out.println("Der er ingen medlemmer der mangler at betale kontingent");
             return;
         }
-        for (Member member: unpaidMembers){
+        for (Member member : unpaidMembers) {
             System.out.println("Nr: " + member.getMemberId() + " " + member.getName() + " Kr." + member.getAnnualFee());
         }
     }
+
     private void registerPayment() {
         int memberId = readInt("Indtast medlemsnummer: ");
 
@@ -140,6 +145,7 @@ public class Userinterface {
             System.out.println("Ugyldigt valg. Prøv igen.");
         }
     }
+
     private List<Svømmedisciplin> readDisciplines() {
         Svømmedisciplin[] all = Svømmedisciplin.values();
         while (true) {
@@ -172,6 +178,27 @@ public class Userinterface {
                 return chosen;
             }
             System.out.println("Ugyldigt valg. Der skal vælges mindst én disciplin mellem 1 og " + all.length + ".");
+        }
+    }
+
+    private void showTeams() {
+        ArrayList<CompetitiveMember> juniorMembers = controller.getJuniorMembers();
+        ArrayList<CompetitiveMember> seniorMembers = controller.getSeniorMembers();
+        int choice = readInt("Se Junior- eller Seniorholdet (1 for junior, 2 for senior)");
+        if (choice == 1) {
+            showTeam(juniorMembers);
+        } else if (choice == 2) {
+            showTeam(seniorMembers);
+        }
+     else System.out.println("Ugyldigt svar: Skriv enten 1 eller 2");
+}
+    private void showTeam(ArrayList<CompetitiveMember> team){
+        if (team.isEmpty()){
+            System.out.println("Der er i øjeblikket ikke nogle medlemmer på listen endnu");
+            return;
+        }
+        for (CompetitiveMember member: team){
+            System.out.println(member.getName() + ": " + member.getDisciplines());
         }
     }
 
