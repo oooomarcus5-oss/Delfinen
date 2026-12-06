@@ -13,14 +13,26 @@ public class Member {
     private int memberId;
     private boolean paid;
 
-    public Member(String firstName, String lastName, LocalDate birthday, MembershipType membershipType, ActivityForm activityForm) {
+    public Member(String firstName, String lastName, LocalDate birthday,
+                  MembershipType membershipType, ActivityForm activityForm) {
+        this(firstName, lastName, birthday, membershipType, activityForm, nextId);
+    }
+
+    public Member(String firstName, String lastName, LocalDate birthday,
+                  MembershipType membershipType, ActivityForm activityForm,
+                  int memberId) {
+
         this.firstName = firstName;
         this.lastName = lastName;
         setBirthday(birthday);
         setMembershipType(membershipType);
         setActivityForm(activityForm);
-        this.memberId = nextId;
-        nextId++;
+
+        this.memberId = memberId;
+
+        if (memberId >= nextId) {
+            nextId = memberId + 1;
+        }
     }
     public String getName() {
         return firstName + " " + lastName;

@@ -80,4 +80,12 @@ public class MemberCollection {
         }
         return false;
     }
+    public Member getMemberById(int memberId) {
+        for (Member m : members) {
+            if (m.getMemberId() == memberId) {
+                return m;
+            }
+        }
+        return null;
+    }
 }

@@ -13,6 +13,11 @@ public class CompetitiveMember extends Member {
         super(firstName, lastName, birthday, MembershipType.ACTIVE, ActivityForm.COMPETITIVE);
         setDisciplines(disciplines);
     }
+    public CompetitiveMember(String firstName, String lastName, LocalDate birthday, List<Svømmedisciplin> disciplines, int memberId) {
+        super(firstName, lastName, birthday,
+                MembershipType.ACTIVE, ActivityForm.COMPETITIVE, memberId);
+        setDisciplines(disciplines);
+    }
 
     public void setDisciplines(List<Svømmedisciplin> disciplines) {
         if (disciplines == null || disciplines.isEmpty()) {
@@ -33,5 +38,30 @@ public class CompetitiveMember extends Member {
     public List<TrainingResult> getTrainingResults(){
         List<TrainingResult> resultCopy = new ArrayList<>(trainingResults);
         return resultCopy;
+    }
+    public void addTrainingResult(TrainingResult trainingResult){
+        if(trainingResult == null){
+            throw new IllegalArgumentException("Result er tom");
+        }
+        if(disciplines.contains(trainingResult.getDiscipline())){
+            trainingResults.add(trainingResult);
+        }
+        else{
+            throw new IllegalArgumentException("Disciplinen er ikke korrekt");
+        }
+    }
+    public Integer getPersonalBest(Svømmedisciplin discipline){
+        Integer bestTime = null;
+        for(TrainingResult result : trainingResults){
+            if(result.getDiscipline() == discipline){
+                if(bestTime == null){
+                    bestTime = result.getTime();
+                }
+                else if(result.getTime() < bestTime){
+                    bestTime = result.getTime();
+                }
+            }
+        }
+        return bestTime;
     }
 }

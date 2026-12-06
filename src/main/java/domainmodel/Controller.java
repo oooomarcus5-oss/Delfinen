@@ -52,6 +52,7 @@ public class Controller {
             return false;
         }
         filehandler.saveMembers(collection.getMembers());
+        filehandler.saveTrainingResults(collection.getMembers());
         changed = false;
         return true;
     }
@@ -60,10 +61,35 @@ public class Controller {
         for(Member member : members){
             collection.addMember(member);
         }
+        filehandler.loadTrainingResults(collection.getMembers());
         return members.size();
     }
     public int getSkippedLineCount(){
         return filehandler.getSkippedLineCount();
+    }
+
+    public void registerTrainingResult(int memberId, TrainingResult result){
+        Member m = collection.getMemberById(memberId);
+        if(m == null){
+            throw new IllegalArgumentException("Kan ikke finde deltager");
+        }
+        if(!(m instanceof CompetitiveMember competitiveMember)){
+            throw new IllegalArgumentException("Member er ikke competitive");
+        }
+        competitiveMember.addTrainingResult(result);
+        changed = true;
+
+    }
+    public List<CompetitiveMember> getCompetitiveMembersWithResults() {
+        List<CompetitiveMember> result = new ArrayList<>();
+
+        for (Member member : collection.getMembers()) {
+            if (member instanceof CompetitiveMember competitive) {
+                result.add(competitive);
+            }
+        }
+
+        return result;
     }
 
 }

@@ -24,6 +24,8 @@ public class Userinterface {
             System.out.println("7. Se forventet kontingentindtægt");
             System.out.println("8. Registrer kontingentbetaling");
             System.out.println("9. Se medlemmer i restance");
+            System.out.println("10. Register resultater i en konkurrence");
+            System.out.println("11. Vis konkurrence resultater");
             System.out.println("0. Afslut");
 
             int choice = readInt("Vælg: ");
@@ -34,6 +36,8 @@ public class Userinterface {
                 case 7 -> showExpectedIncome();
                 case 8 -> registerPayment();
                 case 9 -> showUnpaidMembers();
+                case 10 -> registerTrainingResult();
+                case 11 -> showTrainingResult();
                 case 0 -> running = false;
                 default -> System.out.println("Ukendt valg, vælg igen.");
             }
@@ -189,31 +193,32 @@ public class Userinterface {
             showTeam(juniorMembers);
         } else if (choice == 2) {
             showTeam(seniorMembers);
-        }
-     else System.out.println("Ugyldigt svar: Skriv enten 1 eller 2");
-}
-    private void showTeam(ArrayList<CompetitiveMember> team){
-        if (team.isEmpty()){
+        } else System.out.println("Ugyldigt svar: Skriv enten 1 eller 2");
+    }
+
+    private void showTeam(ArrayList<CompetitiveMember> team) {
+        if (team.isEmpty()) {
             System.out.println("Der er i øjeblikket ikke nogle medlemmer på listen endnu");
             return;
         }
-        for (CompetitiveMember member: team){
+        for (CompetitiveMember member : team) {
             System.out.println(member.getName() + ": " + member.getDisciplines());
         }
     }
 
-    private void loadMembers(){
-        try{
+    private void loadMembers() {
+        try {
             int count = controller.loadMembers();
             System.out.println(count + " medlemmer er indlæst");
             int skipped = controller.getSkippedLineCount();
-            if(skipped > 0){
+            if (skipped > 0) {
                 System.out.println("Advarsel: " + skipped + " linje(r) i filen kunne ikke læses og er sprunget over.");
             }
-        } catch(FileNotFoundException e){
+        } catch (FileNotFoundException e) {
             System.out.println("Der er ingen gemt medlemmer endnu - du starter med en tom samling");
         }
     }
+
     private void saveMembers() {
         try {
             if (controller.saveMembersIfChanged()) {
@@ -225,5 +230,55 @@ public class Userinterface {
             System.out.println("Fejl: filen kunne ikke gemmes.");
         }
     }
+
+    private Svømmedisciplin readDiscipline() {
+        Svømmedisciplin[] all = Svømmedisciplin.values();
+        while (true) {
+            System.out.println("Vælg en discipline:");
+            for (int i = 0; i < all.length; i++) {
+                System.out.println((i + 1) + ". " + all[i]);
+            }
+            int input = readInt("Indtast nummer: ");
+            if (input >= 1 && input <= all.length) {
+                return all[input - 1];
+            }
+            System.out.println("Indtast et korrekt nummer");
+        }
+    }
+    private void registerTrainingResult(){
+        try{
+            int memberId = readInt("Indtast medlemId: ");
+            System.out.println("Indtast dato (yyyy-mm-dd): ");
+            LocalDate date = LocalDate.parse(scanner.nextLine());
+            int time = readInt("Indtast en tid i hundrededele af et sekund: ");
+            Svømmedisciplin disciplin = readDiscipline();
+            TrainingResult result = new TrainingResult(date, time, disciplin);
+            controller.registerTrainingResult(memberId, result);
+            System.out.println("Oprettet.");
+        }
+        catch(DateTimeParseException e){
+            System.out.println("Ugyldlig dato");
+        }
+        catch(IllegalArgumentException e){
+            System.out.println("Ugyldig oplysninger");
+        }
+    }
+    public void showTrainingResult(){
+        for (CompetitiveMember member : controller.getCompetitiveMembersWithResults()) {
+
+            System.out.println("\nPersonlige rekorder for: " +
+                    member.getFirstName() + " " + member.getLastName());
+
+            for (Svømmedisciplin discipline : member.getDisciplines()) {
+
+                Integer bestTime = member.getPersonalBest(discipline);
+
+                if (bestTime != null) {
+                    System.out.println(discipline + ": " + bestTime);
+                }
+            }
+        }
+    }
+
 }
 
