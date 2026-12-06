@@ -6,6 +6,7 @@ import java.util.List;
 
 public class CompetitiveMember extends Member {
     private List<Svømmedisciplin> disciplines;
+    private List<TrainingResult> trainingResults = new ArrayList<>();
 
     public CompetitiveMember(String firstName, String lastName, LocalDate birthday,
                              List<Svømmedisciplin> disciplines) {
@@ -27,5 +28,10 @@ public class CompetitiveMember extends Member {
     @Override
     public String getInfo() {
         return super.getInfo() + "\nDiscipliner: " + disciplines;
+    }
+
+    public List<TrainingResult> getTrainingResults(){
+        List<TrainingResult> resultCopy = new ArrayList<>(trainingResults);
+        return resultCopy;
     }
 }
