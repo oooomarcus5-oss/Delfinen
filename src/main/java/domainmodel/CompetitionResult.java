@@ -8,9 +8,9 @@ private String competitionName;
 private LocalDate date;
 private Svømmedisciplin discipline;
 private  int placement;
-private double time;         // i sekunder, mulighed B
+private int time;         // i sekunder, mulighed B
 
-public CompetitionResult(String competitionName, LocalDate date,Svømmedisciplin discipline,int placement,double time) {
+public CompetitionResult(String competitionName, LocalDate date,Svømmedisciplin discipline,int placement,int time) {
     this.competitionName = competitionName;
     this.date = date;
     this.discipline = discipline;
