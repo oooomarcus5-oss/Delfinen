@@ -101,7 +101,9 @@ public class Controller {
         }
         return competitiveMember;
     }
-
+    public CompetitiveMember findCompetitiveMember(int memberId) {
+        return getCompetitiveMember(memberId);
+    }
     public List<CompetitiveMember> getTop5Juniors(Svømmedisciplin discipline) {
         return collection.getTopSwimmers(collection.getJuniorMembers(), discipline, 5);
     }
