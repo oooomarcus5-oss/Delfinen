@@ -6,6 +6,7 @@ import domainmodel.Member;
 import domainmodel.MembershipType;
 import domainmodel.Svømmedisciplin;
 import domainmodel.TrainingResult;
+import domainmodel.CompetitionResult;
 
 import java.io.File;
 import java.io.FileNotFoundException;
@@ -203,6 +204,19 @@ public class FileHandler {
 
                 } catch (IllegalArgumentException e) {
                     System.out.println("Ugyldigt træningsresultat: " + line);
+                }
+            }
+        }
+    }
+    private static final String COMPETITION_RESULTS_FILE = "TrainingsResults.csv";
+    public void  saveCompetitionResults(ArrayList<Member> members) throws FileNotFoundException{
+        try (PrintStream output = new PrintStream(new File(COMPETITION_RESULTS_FILE))){
+            output.println("memberid;date;time;disciplines;placement;time");
+            for (Member member: members){
+                if (member instanceof CompetitiveMember competitive){
+                    for (CompetitionResult result : competitive.getCompetitionResults()){
+                        output.println(member.getMemberId() + ";" + result.getDate() + ";" + result.getTime() + ";" + result.getDiscipline() + ";" + result.getPlacement() + ";" + result.getTime());
+                    }
                 }
             }
         }

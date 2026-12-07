@@ -53,6 +53,7 @@ public class Controller {
         }
         filehandler.saveMembers(collection.getMembers());
         filehandler.saveTrainingResults(collection.getMembers());
+        filehandler.saveCompetitionResults(collection.getMembers());
         changed = false;
         return true;
     }
