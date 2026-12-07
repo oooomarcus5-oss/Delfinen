@@ -2,6 +2,7 @@ package domainmodel;
 
 import java.time.LocalDate;
 import java.util.ArrayList;
+import java.util.Comparator;
 import java.util.List;
 
 public class MemberCollection {
@@ -87,5 +88,19 @@ public class MemberCollection {
             }
         }
         return null;
+    }
+
+    public List<CompetitiveMember> getTopSwimmers(List<CompetitiveMember> group, Svømmedisciplin discipline, int limit) {
+        List<CompetitiveMember> withTime = new ArrayList<>();
+        for (CompetitiveMember member : group) {
+            if (member.getBestTrainingResult(discipline) != null) {
+                withTime.add(member);
+            }
+        }
+        withTime.sort(Comparator.comparingInt(member -> member.getBestTrainingResult(discipline).getTime()));
+        if (withTime.size() > limit) {
+            return new ArrayList<>(withTime.subList(0, limit));
+        }
+        return withTime;
     }
 }

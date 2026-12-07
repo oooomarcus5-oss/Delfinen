@@ -80,6 +80,35 @@ public class Controller {
         changed = true;
 
     }
+    public void registerCompetitionResult(int memberId, CompetitionResult result) {
+        CompetitiveMember competitiveMember = getCompetitiveMember(memberId);
+        competitiveMember.addCompetitionResult(result);
+        changed = true;
+    }
+
+    public List<CompetitionResult> getCompetitionResults(int memberId) {
+        return getCompetitiveMember(memberId).getCompetitionResults();
+    }
+
+    private CompetitiveMember getCompetitiveMember(int memberId) {
+        Member m = collection.getMemberById(memberId);
+        if (m == null) {
+            throw new IllegalArgumentException("Kan ikke finde medlem med nummer " + memberId);
+        }
+        if (!(m instanceof CompetitiveMember competitiveMember)) {
+            throw new IllegalArgumentException("Medlemmet er ikke konkurrencesvømmer");
+        }
+        return competitiveMember;
+    }
+
+    public List<CompetitiveMember> getTop5Juniors(Svømmedisciplin discipline) {
+        return collection.getTopSwimmers(collection.getJuniorMembers(), discipline, 5);
+    }
+
+    public List<CompetitiveMember> getTop5Seniors(Svømmedisciplin discipline) {
+        return collection.getTopSwimmers(collection.getSeniorMembers(), discipline, 5);
+    }
+
     public List<CompetitiveMember> getCompetitiveMembersWithResults() {
         List<CompetitiveMember> result = new ArrayList<>();
 
