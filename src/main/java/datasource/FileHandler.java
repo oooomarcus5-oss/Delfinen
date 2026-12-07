@@ -166,6 +166,7 @@ public class FileHandler {
     public void loadTrainingResults(ArrayList<Member> members) throws FileNotFoundException {
         File file = new File(TRAINING_RESULTS_FILE);
 
+
         if (!file.exists()) {
             return;
         }
@@ -208,14 +209,14 @@ public class FileHandler {
             }
         }
     }
-    private static final String COMPETITION_RESULTS_FILE = "TrainingsResults.csv";
+    private static final String COMPETITION_RESULTS_FILE = "CompetitionResults.csv";
     public void  saveCompetitionResults(ArrayList<Member> members) throws FileNotFoundException{
         try (PrintStream output = new PrintStream(new File(COMPETITION_RESULTS_FILE))){
-            output.println("memberid;date;time;disciplines;placement;time");
+            output.println("memberId;competitionName;date;time;discipline;placement");
             for (Member member: members){
                 if (member instanceof CompetitiveMember competitive){
                     for (CompetitionResult result : competitive.getCompetitionResults()){
-                        output.println(member.getMemberId() + ";" + result.getDate() + ";" + result.getTime() + ";" + result.getDiscipline() + ";" + result.getPlacement() + ";" + result.getTime());
+                        output.println(member.getMemberId() + ";"  + result.getCompetitionName() + ";" + result.getDate() + ";" + result.getTime() + ";" + result.getDiscipline() + ";" + result.getPlacement());
                     }
                 }
             }
