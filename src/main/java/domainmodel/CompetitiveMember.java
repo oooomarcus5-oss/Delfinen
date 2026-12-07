@@ -7,6 +7,7 @@ import java.util.List;
 public class CompetitiveMember extends Member {
     private List<Svømmedisciplin> disciplines;
     private List<TrainingResult> trainingResults = new ArrayList<>();
+    private List<CompetitionResult> competitionResults = new ArrayList<>();
 
     public CompetitiveMember(String firstName, String lastName, LocalDate birthday,
                              List<Svømmedisciplin> disciplines) {
@@ -63,5 +64,19 @@ public class CompetitiveMember extends Member {
             }
         }
         return bestTime;
+    }
+
+    public List<CompetitionResult> getCompetitionResults() {
+        return new ArrayList<>(competitionResults);
+    }
+
+    public void addCompetitionResult(CompetitionResult competitionResult) {
+        if (competitionResult == null) {
+            throw new IllegalArgumentException("Resultatet er tomt");
+        }
+        if (!disciplines.contains(competitionResult.getDiscipline())) {
+            throw new IllegalArgumentException("Svømmeren er ikke aktiv i disciplinen " + competitionResult.getDiscipline());
+        }
+        competitionResults.add(competitionResult);
     }
 }
