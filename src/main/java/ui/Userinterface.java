@@ -24,8 +24,10 @@ public class Userinterface {
             System.out.println("7. Se forventet kontingentindtægt");
             System.out.println("8. Registrer kontingentbetaling");
             System.out.println("9. Se medlemmer i restance");
-            System.out.println("10. Register resultater i en konkurrence");
-            System.out.println("11. Vis konkurrence resultater");
+            System.out.println("10. Registrer træningsresultat");
+            System.out.println("11. Vis personlige rekorder (træning)");
+            System.out.println("12. Registrer stævneresultat");
+            System.out.println("13. Vis svømmers stævneresultater");
             System.out.println("0. Afslut");
 
             int choice = readInt("Vælg: ");
@@ -38,6 +40,8 @@ public class Userinterface {
                 case 9 -> showUnpaidMembers();
                 case 10 -> registerTrainingResult();
                 case 11 -> showTrainingResult();
+                case 12 -> registerCompetitionResult();
+                case 13 -> showCompetitionResults();
                 case 0 -> running = false;
                 default -> System.out.println("Ukendt valg, vælg igen.");
             }
@@ -280,5 +284,41 @@ public class Userinterface {
         }
     }
 
-}
+    private void registerCompetitionResult() {
+        try {
+            int memberId = readInt("Indtast medlemsnummer: ");
+            System.out.println("Indtast stævnets navn: ");
+            String competitionName = scanner.nextLine().trim();
+            System.out.println("Indtast dato (yyyy-mm-dd): ");
+            LocalDate date = LocalDate.parse(scanner.nextLine().trim());
+            Svømmedisciplin discipline = readDiscipline();
+            int placement = readInt("Indtast placering: ");
+            int time = readInt("Indtast tid i hundrededele af et sekund (fx 6532 = 1:05,32): ");
+            CompetitionResult result = new CompetitionResult(competitionName, date, discipline, placement, time);
+            controller.registerCompetitionResult(memberId, result);
+            System.out.println("Stævneresultat registreret.");
+        } catch (DateTimeParseException e) {
+            System.out.println("Fejl: Datoen har et ugyldigt format.");
+        } catch (IllegalArgumentException e) {
+            System.out.println("Registrering afvist: " + e.getMessage());
+        }
+    }
 
+    private void showCompetitionResults() {
+        int memberId = readInt("Indtast medlemsnummer: ");
+        try {
+            List<CompetitionResult> results = controller.getCompetitionResults(memberId);
+            if (results.isEmpty()) {
+                System.out.println("Svømmeren har ingen stævneresultater endnu.");
+                return;
+            }
+            System.out.println("Stævneresultater for medlem " + memberId + ":");
+            for (CompetitionResult result : results) {
+                System.out.println(result);
+            }
+        } catch (IllegalArgumentException e) {
+            System.out.println("Fejl: " + e.getMessage());
+        }
+    }
+
+}
