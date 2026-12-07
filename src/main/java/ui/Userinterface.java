@@ -28,6 +28,7 @@ public class Userinterface {
             System.out.println("11. Vis personlige rekorder (træning)");
             System.out.println("12. Registrer stævneresultat");
             System.out.println("13. Vis svømmers stævneresultater");
+            System.out.println("14. Se top 5-svømmere i en disciplin");
             System.out.println("0. Afslut");
 
             int choice = readInt("Vælg: ");
@@ -42,6 +43,7 @@ public class Userinterface {
                 case 11 -> showTrainingResult();
                 case 12 -> registerCompetitionResult();
                 case 13 -> showCompetitionResults();
+                case 14 -> showTop5();
                 case 0 -> running = false;
                 default -> System.out.println("Ukendt valg, vælg igen.");
             }
@@ -321,4 +323,26 @@ public class Userinterface {
         }
     }
 
+    private void showTop5() {
+        Svømmedisciplin discipline = readDiscipline();
+        System.out.println("\nTop 5 juniorer - " + discipline + ":");
+        printTopList(controller.getTop5Juniors(discipline), discipline);
+        System.out.println("\nTop 5 seniorer - " + discipline + ":");
+        printTopList(controller.getTop5Seniors(discipline), discipline);
+    }
+
+    private void printTopList(List<CompetitiveMember> topList, Svømmedisciplin discipline) {
+        if (topList.isEmpty()) {
+            System.out.println("Ingen svømmere med en registreret træningstid.");
+            return;
+        }
+        int place = 1;
+        for (CompetitiveMember member : topList) {
+            TrainingResult best = member.getBestTrainingResult(discipline);
+            System.out.println(place + ". " + member.getName()
+                    + " - Tid: " + best.getTime()
+                    + " - Dato: " + best.getDate());
+            place++;
+        }
+    }
 }

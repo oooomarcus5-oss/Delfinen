@@ -101,6 +101,14 @@ public class Controller {
         return competitiveMember;
     }
 
+    public List<CompetitiveMember> getTop5Juniors(Svømmedisciplin discipline) {
+        return collection.getTopSwimmers(collection.getJuniorMembers(), discipline, 5);
+    }
+
+    public List<CompetitiveMember> getTop5Seniors(Svømmedisciplin discipline) {
+        return collection.getTopSwimmers(collection.getSeniorMembers(), discipline, 5);
+    }
+
     public List<CompetitiveMember> getCompetitiveMembersWithResults() {
         List<CompetitiveMember> result = new ArrayList<>();
 

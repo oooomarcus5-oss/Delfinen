@@ -79,4 +79,19 @@ public class CompetitiveMember extends Member {
         }
         competitionResults.add(competitionResult);
     }
+
+    public TrainingResult getBestTrainingResult(Svømmedisciplin discipline) {
+        if (!disciplines.contains(discipline)) {
+            return null;
+        }
+        TrainingResult best = null;
+        for (TrainingResult result : trainingResults) {
+            if (result.getDiscipline() == discipline) {
+                if (best == null || result.getTime() < best.getTime()) {
+                    best = result;
+                }
+            }
+        }
+        return best;
+    }
 }
