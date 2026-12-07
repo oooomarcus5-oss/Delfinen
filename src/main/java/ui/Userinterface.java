@@ -29,6 +29,7 @@ public class Userinterface {
             System.out.println("12. Registrer stævneresultat");
             System.out.println("13. Vis svømmers stævneresultater");
             System.out.println("14. Se top 5-svømmere i en disciplin");
+            System.out.println("15. Se svømmers resultater");
             System.out.println("0. Afslut");
 
             int choice = readInt("Vælg: ");
@@ -43,6 +44,7 @@ public class Userinterface {
                 case 11 -> showTrainingResult();
                 case 12 -> registerCompetitionResult();
                 case 13 -> showCompetitionResults();
+                case 15 -> showSwimmerResults();
                 case 14 -> showTop5();
                 case 0 -> running = false;
                 default -> System.out.println("Ukendt valg, vælg igen.");
@@ -317,6 +319,36 @@ public class Userinterface {
             System.out.println("Stævneresultater for medlem " + memberId + ":");
             for (CompetitionResult result : results) {
                 System.out.println(result);
+            }
+        } catch (IllegalArgumentException e) {
+            System.out.println("Fejl: " + e.getMessage());
+        }
+    }
+    private void showSwimmerResults() {
+        int memberId = readInt("Indtast svømmerens medlemsnummer: ");
+        try {
+            CompetitiveMember svømmer = controller.findCompetitiveMember(memberId);
+
+            System.out.println("\nResultater for " + svømmer.getName());
+
+            System.out.println("\nBedste træningstider:");
+            for (Svømmedisciplin discipline : svømmer.getDisciplines()) {
+                TrainingResult best = svømmer.getBestTrainingResult(discipline);
+                if (best == null) {
+                    System.out.println("  " + discipline + ": ingen træningstid registreret");
+                } else {
+                    System.out.println("  " + discipline + ": " + best.getTime() + " (" + best.getDate() + ")");
+                }
+            }
+
+            System.out.println("\nStævneresultater:");
+            List<CompetitionResult> results = svømmer.getCompetitionResults();
+            if (results.isEmpty()) {
+                System.out.println("  Ingen stævneresultater registreret.");
+            } else {
+                for (CompetitionResult result : results) {
+                    System.out.println("  " + result);
+                }
             }
         } catch (IllegalArgumentException e) {
             System.out.println("Fejl: " + e.getMessage());

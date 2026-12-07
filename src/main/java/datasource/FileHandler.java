@@ -208,15 +208,62 @@ public class FileHandler {
             }
         }
     }
-    private static final String COMPETITION_RESULTS_FILE = "TrainingsResults.csv";
-    public void  saveCompetitionResults(ArrayList<Member> members) throws FileNotFoundException{
-        try (PrintStream output = new PrintStream(new File(COMPETITION_RESULTS_FILE))){
-            output.println("memberid;date;time;disciplines;placement;time");
-            for (Member member: members){
-                if (member instanceof CompetitiveMember competitive){
-                    for (CompetitionResult result : competitive.getCompetitionResults()){
-                        output.println(member.getMemberId() + ";" + result.getDate() + ";" + result.getTime() + ";" + result.getDiscipline() + ";" + result.getPlacement() + ";" + result.getTime());
+    private static final String COMPETITION_RESULTS_FILE = "CompetitionResults.csv";
+
+    public void saveCompetitionResults(ArrayList<Member> members) throws FileNotFoundException {
+        try (PrintStream output = new PrintStream(new File(COMPETITION_RESULTS_FILE))) {
+            output.println("memberId;competitionName;date;discipline;placement;time");
+            for (Member member : members) {
+                if (member instanceof CompetitiveMember competitive) {
+                    for (CompetitionResult result : competitive.getCompetitionResults()) {
+                        output.println(
+                                member.getMemberId() + ";" +
+                                        result.getCompetitionName() + ";" +
+                                        result.getDate() + ";" +
+                                        result.getDiscipline() + ";" +
+                                        result.getPlacement() + ";" +
+                                        result.getTime()
+                        );
                     }
+                }
+            }
+        }
+    }
+
+    public void loadCompetitionResults(ArrayList<Member> members) throws FileNotFoundException {
+        File file = new File(COMPETITION_RESULTS_FILE);
+        if (!file.exists()) {
+            return;
+        }
+        try (Scanner scanner = new Scanner(file)) {
+            if (scanner.hasNextLine()) {
+                scanner.nextLine();
+            }
+            while (scanner.hasNextLine()) {
+                String line = scanner.nextLine();
+                String[] fields = line.split(";", -1);
+                if (fields.length != 6) {
+                    continue;
+                }
+                try {
+                    int memberId = Integer.parseInt(fields[0]);
+                    String competitionName = fields[1];
+                    LocalDate date = LocalDate.parse(fields[2]);
+                    Svømmedisciplin discipline = Svømmedisciplin.valueOf(fields[3]);
+                    int placement = Integer.parseInt(fields[4]);
+                    int time = Integer.parseInt(fields[5]);
+
+                    for (Member member : members) {
+                        if (member.getMemberId() == memberId &&
+                                member instanceof CompetitiveMember competitive) {
+                            CompetitionResult result =
+                                    new CompetitionResult(competitionName, date, discipline, placement, time);
+                            competitive.addCompetitionResult(result);
+                            break;
+                        }
+                    }
+                } catch (IllegalArgumentException e) {
+                    System.out.println("Ugyldigt stævneresultat: " + line);
                 }
             }
         }

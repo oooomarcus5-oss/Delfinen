@@ -63,6 +63,7 @@ public class Controller {
             collection.addMember(member);
         }
         filehandler.loadTrainingResults(collection.getMembers());
+        filehandler.loadCompetitionResults(collection.getMembers());
         return members.size();
     }
     public int getSkippedLineCount(){
@@ -101,7 +102,9 @@ public class Controller {
         }
         return competitiveMember;
     }
-
+    public CompetitiveMember findCompetitiveMember(int memberId) {
+        return getCompetitiveMember(memberId);
+    }
     public List<CompetitiveMember> getTop5Juniors(Svømmedisciplin discipline) {
         return collection.getTopSwimmers(collection.getJuniorMembers(), discipline, 5);
     }
