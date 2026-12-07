@@ -6,10 +6,16 @@ import java.util.List;
 
 public class CompetitiveMember extends Member {
     private List<Svømmedisciplin> disciplines;
+    private List<TrainingResult> trainingResults = new ArrayList<>();
 
     public CompetitiveMember(String firstName, String lastName, LocalDate birthday,
                              List<Svømmedisciplin> disciplines) {
         super(firstName, lastName, birthday, MembershipType.ACTIVE, ActivityForm.COMPETITIVE);
+        setDisciplines(disciplines);
+    }
+    public CompetitiveMember(String firstName, String lastName, LocalDate birthday, List<Svømmedisciplin> disciplines, int memberId) {
+        super(firstName, lastName, birthday,
+                MembershipType.ACTIVE, ActivityForm.COMPETITIVE, memberId);
         setDisciplines(disciplines);
     }
 
@@ -27,5 +33,35 @@ public class CompetitiveMember extends Member {
     @Override
     public String getInfo() {
         return super.getInfo() + "\nDiscipliner: " + disciplines;
+    }
+
+    public List<TrainingResult> getTrainingResults(){
+        List<TrainingResult> resultCopy = new ArrayList<>(trainingResults);
+        return resultCopy;
+    }
+    public void addTrainingResult(TrainingResult trainingResult){
+        if(trainingResult == null){
+            throw new IllegalArgumentException("Result er tom");
+        }
+        if(disciplines.contains(trainingResult.getDiscipline())){
+            trainingResults.add(trainingResult);
+        }
+        else{
+            throw new IllegalArgumentException("Disciplinen er ikke korrekt");
+        }
+    }
+    public Integer getPersonalBest(Svømmedisciplin discipline){
+        Integer bestTime = null;
+        for(TrainingResult result : trainingResults){
+            if(result.getDiscipline() == discipline){
+                if(bestTime == null){
+                    bestTime = result.getTime();
+                }
+                else if(result.getTime() < bestTime){
+                    bestTime = result.getTime();
+                }
+            }
+        }
+        return bestTime;
     }
 }
