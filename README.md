@@ -1,6 +1,6 @@
 # Delfinen – medlemssystem for svømmeklubben Delfinen
 
-**Gruppe:** _[GRUPPENAVN – udfyld]_
+**Gruppe:** 7
 
 ## Medlemmer
 
@@ -52,7 +52,7 @@ JUnit 5-tests ligger i `src/test/java`. De dækker blandt andet kontingentberegn
 
 Dokumentation i [`docs/`](docs):
 
-- [Domænemodel](docs/domaenemodel.pdf)
+- [Domænemodel](docs/delfinen_domaenemodel.pdf)
 - [Designklassediagram](docs/designklassediagram.md)
 - [User stories og status](docs/user-stories.md)
 
@@ -79,13 +79,32 @@ Alle krav er tjekket ved at bruge programmet.
 | F13 | Top 5 for juniorer og for seniorer i en valgt disciplin | ✅ |
 | F14 | Luk programmet, start det igen – intet er gået tabt | ✅ |
 
-### Øvrige krav
+### Ikke-funktionelle krav
 
-| Krav | Beskrivelse | Status |
+| Krav | Status |
+|---|---|
+| Objektorienteret design og packages (`ui`, `domainmodel`, `datasource`) | ✅ |
+| UI adskilt fra logik: `System.out` og `new Scanner(System.in)` findes kun i `Userinterface` | ✅ |
+| Tekstbaseret brugerflade på dansk, kode på engelsk | ✅ |
+| Data i tekstfiler (CSV) med eksempeldata: 18 medlemmer af alle slags | ✅ |
+| JUnit 5-tests af kontingentberegningen (alle fire takster og grænserne ved 18 og 60 år) | ✅ |
+| Robusthed: går ikke ned på forkert input, og mangler datafilen, starter programmet med en tom klub | ✅ |
+
+### Udvidelser (frivillige)
+
+Vi har prioriteret at få F1–F14 færdige og testede. Ingen af udvidelserne er lavet.
+
+| Nr. | Udvidelse | Status |
 |---|---|---|
-| U1–U9 | _[udfyld fra projektbeskrivelsen]_ | |
-| – | Programmet går ikke ned på forkert input | ✅ |
-| – | `System.out` og `new Scanner(System.in)` findes kun i brugerflade-klassen | ✅ |
+| U1 | Ret et medlems oplysninger | ❌ Ikke lavet |
+| U2 | Meld et medlem ud | ❌ Ikke lavet |
+| U3 | Start et nyt kontingentår | ❌ Ikke lavet |
+| U4 | Træner pr. hold vist på holdoversigten | ❌ Ikke lavet |
+| U5 | Top 5 ud fra både trænings- og stævnetider | ❌ Ikke lavet |
+| U6 | Søg efter medlem på navn | ❌ Ikke lavet |
+| U7 | Sortér medlemslisten efter navn, alder eller medlemsnummer | ❌ Ikke lavet |
+| U8 | Vælg rolle ved opstart og se kun sin egen menu | ❌ Ikke lavet |
+| U9 | Se indbetalt indtil nu og hvad der mangler | ❌ Ikke lavet |
 
 ## Kendte begrænsninger
 
