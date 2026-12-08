@@ -40,16 +40,17 @@ public class CompetitiveMember extends Member {
         List<TrainingResult> resultCopy = new ArrayList<>(trainingResults);
         return resultCopy;
     }
-    public void addTrainingResult(TrainingResult trainingResult){
+    // Returnerer true, hvis tiden er en ny bedste tid i disciplinen
+    public boolean addTrainingResult(TrainingResult trainingResult){
         if(trainingResult == null){
             throw new IllegalArgumentException("Result er tom");
         }
-        if(disciplines.contains(trainingResult.getDiscipline())){
-            trainingResults.add(trainingResult);
+        if(!disciplines.contains(trainingResult.getDiscipline())){
+            throw new IllegalArgumentException("Svømmeren er ikke aktiv i disciplinen " + trainingResult.getDiscipline());
         }
-        else{
-            throw new IllegalArgumentException("Disciplinen er ikke korrekt");
-        }
+        Integer previousBest = getPersonalBest(trainingResult.getDiscipline());
+        trainingResults.add(trainingResult);
+        return previousBest == null || trainingResult.getTime() < previousBest;
     }
     public Integer getPersonalBest(SwimDiscipline discipline){
         Integer bestTime = null;

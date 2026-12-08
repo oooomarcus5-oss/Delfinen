@@ -261,14 +261,19 @@ public class Userinterface {
             int time = readInt("Indtast en tid i hundrededele af et sekund: ");
             SwimDiscipline disciplin = readDiscipline();
             TrainingResult result = new TrainingResult(date, time, disciplin);
-            controller.registerTrainingResult(memberId, result);
-            System.out.println("Oprettet.");
+            boolean newBest = controller.registerTrainingResult(memberId, result);
+            if (newBest) {
+                System.out.println("Træningstid registreret - ny bedste tid i " + disciplin + "!");
+            } else {
+                System.out.println("Træningstid registreret, men den er ikke bedre end den bedste tid ("
+                        + controller.getPersonalBest(memberId, disciplin) + ").");
+            }
         }
         catch(DateTimeParseException e){
-            System.out.println("Ugyldlig dato");
+            System.out.println("Fejl: Datoen har et ugyldigt format.");
         }
         catch(IllegalArgumentException e){
-            System.out.println("Ugyldig oplysninger");
+            System.out.println("Registrering afvist: " + e.getMessage());
         }
     }
     public void showTrainingResult(){

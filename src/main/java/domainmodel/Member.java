@@ -22,8 +22,8 @@ public class Member {
                   MembershipType membershipType, ActivityForm activityForm,
                   int memberId) {
 
-        this.firstName = firstName;
-        this.lastName = lastName;
+        setFirstName(firstName);
+        setLastName(lastName);
         setBirthday(birthday);
         setMembershipType(membershipType);
         setActivityForm(activityForm);
@@ -46,11 +46,17 @@ public class Member {
     }
 
     public void setFirstName(String firstName) {
-        this.firstName = firstName;
+        if (firstName == null || firstName.isBlank()) {
+            throw new IllegalArgumentException("Fornavn må ikke være tomt.");
+        }
+        this.firstName = firstName.trim();
     }
 
     public void setLastName(String lastName) {
-        this.lastName = lastName;
+        if (lastName == null || lastName.isBlank()) {
+            throw new IllegalArgumentException("Efternavn må ikke være tomt.");
+        }
+        this.lastName = lastName.trim();
     }
 
     public int getMemberId() {

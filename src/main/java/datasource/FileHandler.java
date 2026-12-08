@@ -189,6 +189,7 @@ public class FileHandler {
                 String[] fields = line.split(";", -1);
 
                 if (fields.length != 4) {
+                    skippedLineCount++;
                     continue;
                 }
 
@@ -211,8 +212,8 @@ public class FileHandler {
                         }
                     }
 
-                } catch (IllegalArgumentException e) {
-                    System.out.println("Ugyldigt træningsresultat: " + line);
+                } catch (IllegalArgumentException | DateTimeParseException e) {
+                    skippedLineCount++;
                 }
             }
         }
@@ -252,6 +253,7 @@ public class FileHandler {
                 String line = scanner.nextLine();
                 String[] fields = line.split(";", -1);
                 if (fields.length != 6) {
+                    skippedLineCount++;
                     continue;
                 }
                 try {
@@ -271,8 +273,8 @@ public class FileHandler {
                             break;
                         }
                     }
-                } catch (IllegalArgumentException e) {
-                    System.out.println("Ugyldigt stævneresultat: " + line);
+                } catch (IllegalArgumentException | DateTimeParseException e) {
+                    skippedLineCount++;
                 }
             }
         }

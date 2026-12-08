@@ -70,17 +70,16 @@ public class Controller {
         return filehandler.getSkippedLineCount();
     }
 
-    public void registerTrainingResult(int memberId, TrainingResult result){
-        Member m = collection.getMemberById(memberId);
-        if(m == null){
-            throw new IllegalArgumentException("Kan ikke finde deltager");
-        }
-        if(!(m instanceof CompetitiveMember competitiveMember)){
-            throw new IllegalArgumentException("Member er ikke competitive");
-        }
-        competitiveMember.addTrainingResult(result);
+    // Returnerer true, hvis tiden er en ny bedste tid
+    public boolean registerTrainingResult(int memberId, TrainingResult result){
+        CompetitiveMember competitiveMember = getCompetitiveMember(memberId);
+        boolean newBest = competitiveMember.addTrainingResult(result);
         changed = true;
+        return newBest;
+    }
 
+    public Integer getPersonalBest(int memberId, SwimDiscipline discipline) {
+        return getCompetitiveMember(memberId).getPersonalBest(discipline);
     }
     public void registerCompetitionResult(int memberId, CompetitionResult result) {
         CompetitiveMember competitiveMember = getCompetitiveMember(memberId);
