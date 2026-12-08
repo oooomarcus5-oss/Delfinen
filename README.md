@@ -1,6 +1,6 @@
 # Delfinen – medlemssystem for svømmeklubben Delfinen
 
-**Gruppe:** _[GRUPPENAVN – udfyld]_
+**Gruppe:** _[Gruppe 7]_
 
 ## Medlemmer
 
