@@ -5,9 +5,9 @@ import java.time.LocalDate;
 public class TrainingResult {
     private final LocalDate date;
     private final int time;
-    private final Svømmedisciplin discipline;
+    private final SwimDiscipline discipline;
 
-    public TrainingResult(LocalDate date, int time, Svømmedisciplin discipline) {
+    public TrainingResult(LocalDate date, int time, SwimDiscipline discipline) {
         if (time < 0) {
             throw new IllegalArgumentException("Time kan ikke være negativ");
         }
@@ -38,7 +38,7 @@ public class TrainingResult {
         return time;
     }
 
-    public Svømmedisciplin getDiscipline() {
+    public SwimDiscipline getDiscipline() {
         return discipline;
     }
 }

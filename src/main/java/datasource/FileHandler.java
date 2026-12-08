@@ -4,7 +4,7 @@ import domainmodel.ActivityForm;
 import domainmodel.CompetitiveMember;
 import domainmodel.Member;
 import domainmodel.MembershipType;
-import domainmodel.Svømmedisciplin;
+import domainmodel.SwimDiscipline;
 import domainmodel.TrainingResult;
 import domainmodel.CompetitionResult;
 
@@ -40,7 +40,7 @@ public class FileHandler {
         String disciplines = "";
         if (member instanceof CompetitiveMember competitive) {
             ArrayList<String> names = new ArrayList<>();
-            for (Svømmedisciplin d : competitive.getDisciplines()) {
+            for (SwimDiscipline d : competitive.getDisciplines()) {
                 names.add(d.name());
             }
             disciplines = String.join(",", names);
@@ -67,10 +67,10 @@ public class FileHandler {
                 memberId = Integer.parseInt(fields[7]);
             }
 
-            List<Svømmedisciplin> disciplines = new ArrayList<>();
+            List<SwimDiscipline> disciplines = new ArrayList<>();
             if (fields.length >= 7 && !fields[6].isBlank()) {
                 for (String name : fields[6].split(",")) {
-                    disciplines.add(Svømmedisciplin.valueOf(name.trim()));
+                    disciplines.add(parseDiscipline(name.trim()));
                 }
             }
 
@@ -107,6 +107,15 @@ public class FileHandler {
         } catch (IllegalArgumentException | DateTimeParseException e) {
             return null;
         }
+    }
+
+    // Gamle filer kan indeholde de tidligere danske navne
+    private SwimDiscipline parseDiscipline(String text) {
+        return switch (text) {
+            case "RYGCRAWL" -> SwimDiscipline.BACKSTROKE;
+            case "BRYSTSVØMNING" -> SwimDiscipline.BREASTSTROKE;
+            default -> SwimDiscipline.valueOf(text);
+        };
     }
 
     public int getSkippedLineCount() {
@@ -187,8 +196,8 @@ public class FileHandler {
                     int memberId = Integer.parseInt(fields[0]);
                     LocalDate date = LocalDate.parse(fields[1]);
                     int time = Integer.parseInt(fields[2]);
-                    Svømmedisciplin discipline =
-                            Svømmedisciplin.valueOf(fields[3]);
+                    SwimDiscipline discipline =
+                            parseDiscipline(fields[3]);
 
                     for (Member member : members) {
                         if (member.getMemberId() == memberId &&
@@ -249,7 +258,7 @@ public class FileHandler {
                     int memberId = Integer.parseInt(fields[0]);
                     String competitionName = fields[1];
                     LocalDate date = LocalDate.parse(fields[2]);
-                    Svømmedisciplin discipline = Svømmedisciplin.valueOf(fields[3]);
+                    SwimDiscipline discipline = parseDiscipline(fields[3]);
                     int placement = Integer.parseInt(fields[4]);
                     int time = Integer.parseInt(fields[5]);
 

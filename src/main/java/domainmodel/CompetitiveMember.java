@@ -5,29 +5,29 @@ import java.util.ArrayList;
 import java.util.List;
 
 public class CompetitiveMember extends Member {
-    private List<Svømmedisciplin> disciplines;
+    private List<SwimDiscipline> disciplines;
     private List<TrainingResult> trainingResults = new ArrayList<>();
     private List<CompetitionResult> competitionResults = new ArrayList<>();
 
     public CompetitiveMember(String firstName, String lastName, LocalDate birthday,
-                             List<Svømmedisciplin> disciplines) {
+                             List<SwimDiscipline> disciplines) {
         super(firstName, lastName, birthday, MembershipType.ACTIVE, ActivityForm.COMPETITIVE);
         setDisciplines(disciplines);
     }
-    public CompetitiveMember(String firstName, String lastName, LocalDate birthday, List<Svømmedisciplin> disciplines, int memberId) {
+    public CompetitiveMember(String firstName, String lastName, LocalDate birthday, List<SwimDiscipline> disciplines, int memberId) {
         super(firstName, lastName, birthday,
                 MembershipType.ACTIVE, ActivityForm.COMPETITIVE, memberId);
         setDisciplines(disciplines);
     }
 
-    public void setDisciplines(List<Svømmedisciplin> disciplines) {
+    public void setDisciplines(List<SwimDiscipline> disciplines) {
         if (disciplines == null || disciplines.isEmpty()) {
             throw new IllegalArgumentException("En konkurrencesvømmer skal have mindst én disciplin.");
         }
         this.disciplines = new ArrayList<>(disciplines);
     }
 
-    public List<Svømmedisciplin> getDisciplines() {
+    public List<SwimDiscipline> getDisciplines() {
         return new ArrayList<>(disciplines);
     }
 
@@ -51,7 +51,7 @@ public class CompetitiveMember extends Member {
             throw new IllegalArgumentException("Disciplinen er ikke korrekt");
         }
     }
-    public Integer getPersonalBest(Svømmedisciplin discipline){
+    public Integer getPersonalBest(SwimDiscipline discipline){
         Integer bestTime = null;
         for(TrainingResult result : trainingResults){
             if(result.getDiscipline() == discipline){
@@ -80,7 +80,7 @@ public class CompetitiveMember extends Member {
         competitionResults.add(competitionResult);
     }
 
-    public TrainingResult getBestTrainingResult(Svømmedisciplin discipline) {
+    public TrainingResult getBestTrainingResult(SwimDiscipline discipline) {
         if (!disciplines.contains(discipline)) {
             return null;
         }

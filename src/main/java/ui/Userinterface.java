@@ -118,7 +118,7 @@ public class Userinterface {
             ActivityForm activityForm = readActivityForm(membershipType);
 
             if (activityForm == ActivityForm.COMPETITIVE) {
-                List<Svømmedisciplin> disciplines = readDisciplines();
+                List<SwimDiscipline> disciplines = readDisciplines();
                 controller.addCompetitiveMember(firstName, lastName, birthday, disciplines);
             } else {
                 controller.addMember(firstName, lastName, birthday, membershipType, activityForm);
@@ -158,8 +158,8 @@ public class Userinterface {
         }
     }
 
-    private List<Svømmedisciplin> readDisciplines() {
-        Svømmedisciplin[] all = Svømmedisciplin.values();
+    private List<SwimDiscipline> readDisciplines() {
+        SwimDiscipline[] all = SwimDiscipline.values();
         while (true) {
             System.out.println("Vælg discipliner (mindst én):");
             for (int i = 0; i < all.length; i++) {
@@ -168,7 +168,7 @@ public class Userinterface {
             System.out.print("Indtast numre adskilt af komma (fx 1,3): ");
             String input = scanner.nextLine().trim();
 
-            List<Svømmedisciplin> chosen = new ArrayList<>();
+            List<SwimDiscipline> chosen = new ArrayList<>();
             boolean valid = !input.isEmpty();
             for (String part : input.split(",")) {
                 if (!valid) {
@@ -239,8 +239,8 @@ public class Userinterface {
         }
     }
 
-    private Svømmedisciplin readDiscipline() {
-        Svømmedisciplin[] all = Svømmedisciplin.values();
+    private SwimDiscipline readDiscipline() {
+        SwimDiscipline[] all = SwimDiscipline.values();
         while (true) {
             System.out.println("Vælg en discipline:");
             for (int i = 0; i < all.length; i++) {
@@ -259,7 +259,7 @@ public class Userinterface {
             System.out.println("Indtast dato (yyyy-mm-dd): ");
             LocalDate date = LocalDate.parse(scanner.nextLine());
             int time = readInt("Indtast en tid i hundrededele af et sekund: ");
-            Svømmedisciplin disciplin = readDiscipline();
+            SwimDiscipline disciplin = readDiscipline();
             TrainingResult result = new TrainingResult(date, time, disciplin);
             controller.registerTrainingResult(memberId, result);
             System.out.println("Oprettet.");
@@ -277,7 +277,7 @@ public class Userinterface {
             System.out.println("\nPersonlige rekorder for: " +
                     member.getFirstName() + " " + member.getLastName());
 
-            for (Svømmedisciplin discipline : member.getDisciplines()) {
+            for (SwimDiscipline discipline : member.getDisciplines()) {
 
                 Integer bestTime = member.getPersonalBest(discipline);
 
@@ -295,7 +295,7 @@ public class Userinterface {
             String competitionName = scanner.nextLine().trim();
             System.out.println("Indtast dato (yyyy-mm-dd): ");
             LocalDate date = LocalDate.parse(scanner.nextLine().trim());
-            Svømmedisciplin discipline = readDiscipline();
+            SwimDiscipline discipline = readDiscipline();
             int placement = readInt("Indtast placering: ");
             int time = readInt("Indtast tid i hundrededele af et sekund (fx 6532 = 1:05,32): ");
             CompetitionResult result = new CompetitionResult(competitionName, date, discipline, placement, time);
@@ -332,7 +332,7 @@ public class Userinterface {
             System.out.println("\nResultater for " + svømmer.getName());
 
             System.out.println("\nBedste træningstider:");
-            for (Svømmedisciplin discipline : svømmer.getDisciplines()) {
+            for (SwimDiscipline discipline : svømmer.getDisciplines()) {
                 TrainingResult best = svømmer.getBestTrainingResult(discipline);
                 if (best == null) {
                     System.out.println("  " + discipline + ": ingen træningstid registreret");
@@ -356,14 +356,14 @@ public class Userinterface {
     }
 
     private void showTop5() {
-        Svømmedisciplin discipline = readDiscipline();
+        SwimDiscipline discipline = readDiscipline();
         System.out.println("\nTop 5 juniorer - " + discipline + ":");
         printTopList(controller.getTop5Juniors(discipline), discipline);
         System.out.println("\nTop 5 seniorer - " + discipline + ":");
         printTopList(controller.getTop5Seniors(discipline), discipline);
     }
 
-    private void printTopList(List<CompetitiveMember> topList, Svømmedisciplin discipline) {
+    private void printTopList(List<CompetitiveMember> topList, SwimDiscipline discipline) {
         if (topList.isEmpty()) {
             System.out.println("Ingen svømmere med en registreret træningstid.");
             return;

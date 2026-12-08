@@ -55,7 +55,7 @@ public class MemberCollection {
     }
 
     public void addCompetitiveMember(String firstName, String lastName, LocalDate birthday,
-                                     List<Svømmedisciplin> disciplines) {
+                                     List<SwimDiscipline> disciplines) {
         CompetitiveMember member = new CompetitiveMember(firstName, lastName, birthday, disciplines);
         members.add(member);
     }
@@ -90,7 +90,7 @@ public class MemberCollection {
         return null;
     }
 
-    public List<CompetitiveMember> getTopSwimmers(List<CompetitiveMember> group, Svømmedisciplin discipline, int limit) {
+    public List<CompetitiveMember> getTopSwimmers(List<CompetitiveMember> group, SwimDiscipline discipline, int limit) {
         List<CompetitiveMember> withTime = new ArrayList<>();
         for (CompetitiveMember member : group) {
             if (member.getBestTrainingResult(discipline) != null) {

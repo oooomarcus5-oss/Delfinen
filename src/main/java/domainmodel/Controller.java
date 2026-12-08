@@ -18,7 +18,7 @@ public class Controller {
         changed = true;
     }
 
-    public void addCompetitiveMember(String firstName, String lastName, LocalDate birthday, List<Svømmedisciplin> disciplines) {
+    public void addCompetitiveMember(String firstName, String lastName, LocalDate birthday, List<SwimDiscipline> disciplines) {
         collection.addCompetitiveMember(firstName, lastName, birthday, disciplines);
         changed = true;
     }
@@ -105,11 +105,11 @@ public class Controller {
     public CompetitiveMember findCompetitiveMember(int memberId) {
         return getCompetitiveMember(memberId);
     }
-    public List<CompetitiveMember> getTop5Juniors(Svømmedisciplin discipline) {
+    public List<CompetitiveMember> getTop5Juniors(SwimDiscipline discipline) {
         return collection.getTopSwimmers(collection.getJuniorMembers(), discipline, 5);
     }
 
-    public List<CompetitiveMember> getTop5Seniors(Svømmedisciplin discipline) {
+    public List<CompetitiveMember> getTop5Seniors(SwimDiscipline discipline) {
         return collection.getTopSwimmers(collection.getSeniorMembers(), discipline, 5);
     }
 

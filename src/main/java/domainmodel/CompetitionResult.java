@@ -6,11 +6,11 @@ public class CompetitionResult {
 
     private final String competitionName;
     private final LocalDate date;
-    private final Svømmedisciplin discipline;
+    private final SwimDiscipline discipline;
     private final int placement;
     private final int time;         // i hundrededele af et sekund (1:05,32 = 6532)
 
-    public CompetitionResult(String competitionName, LocalDate date, Svømmedisciplin discipline, int placement, int time) {
+    public CompetitionResult(String competitionName, LocalDate date, SwimDiscipline discipline, int placement, int time) {
         if (competitionName == null || competitionName.isBlank()) {
             throw new IllegalArgumentException("Stævnets navn må ikke være tomt");
         }
@@ -44,7 +44,7 @@ public class CompetitionResult {
         return date;
     }
 
-    public Svømmedisciplin getDiscipline() {
+    public SwimDiscipline getDiscipline() {
         return discipline;
     }
 
